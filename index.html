@@ -1,0 +1,56 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Desenho com Mão (Webcam + MediaPipe)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h2 style="margin:0">🎨 Desenho com a mão (webcam)</h2>
+    <div class="hint">
+      <b>Gestos:</b> <b>Indicador levantado</b> alterna Caneta ON/OFF • <b>Mão aberta</b> liga Borracha • <b>Punho</b> desliga tudo.<br/>
+      <span class="muted">Atalhos: Espaço pausa • Ctrl+Z desfazer • Ctrl+Y refazer</span>
+    </div>
+
+    <div class="stage mirror">
+      <video id="video" playsinline autoplay muted></video>
+      <canvas id="draw"></canvas>
+      <canvas id="overlay"></canvas>
+    </div>
+
+    <div class="controls">
+      <button id="clearBtn">Limpar</button>
+      <button id="undoBtn">↩️ Desfazer</button>
+      <button id="redoBtn">↪️ Refazer</button>
+      <button id="saveBtn">💾 Salvar PNG</button>
+
+      <button id="eraserBtn" disabled>🧽 Borracha: AUTO (mão aberta)</button>
+      <button id="toggleBtn">⏸️ Pausar detecção</button>
+
+      <label class="pill">Debug:
+        <input id="debugToggle" type="checkbox" />
+      </label>
+
+      <span class="pill">Modo: <b id="modeState" class="off">DESENHO</b></span>
+      <span class="pill">Caneta: <b id="penState" class="off">OFF</b></span>
+
+      <label class="pill">Cor: <input id="color" type="color" value="#22c55e"></label>
+      <label class="pill">Espessura: <input id="width" type="range" min="2" max="30" value="8"></label>
+      <label class="pill">Suavizar: <input id="smooth" type="range" min="0" max="0.95" step="0.01" value="0.65"></label>
+
+      <span class="pill">FPS: <b id="fps">0</b></span>
+    </div>
+  </div>
+
+  <!-- MediaPipe Hands -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+
+  <!-- App -->
+  <script defer src="./script.js"></script>
+</body>
+</html>
